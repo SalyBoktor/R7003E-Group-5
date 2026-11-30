@@ -221,7 +221,7 @@ saveas(get_param('LabA_LinearizedBotVsSimulator', 'Handle'), 'LabA_LinearizedBot
 print('-sLabA_LinearizedBotVsSimulator', '-depsc2', '-r300', 'LabA_LinearizedBotVsSimulator_Simulink_diagram.eps');
 
 sim('LabA_LinearizedBotVsSimulator');
-close_system('LabA_LinearizedVsSimulator');
+close_system('LabA_LinearizedBotVsSimulator', 0);
 
 % Replace figure(1) .. figure(4) with this single combined figure:
 figCombined = figure('Name', 'LabA_LinearizedBot_All');
