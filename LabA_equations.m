@@ -146,7 +146,7 @@ a0 = den_g(4); % -1.537e4
 tr_risetime = 0.25;
 
 %Zeta = undampened rise time should be between 0 < Zeta < 1 (KOLLA BOKEN)
-Zeta = 0.7;
+Zeta = 0.8;
 %Omega_n = Undampened natural frequency
 Omega_n = (pi - acos(Zeta)) / (tr_risetime * sqrt(1 - Zeta^2));
 
@@ -205,43 +205,43 @@ disp('3.8 Converting the controller to the discrete domain')
 C_cont = pid(Kp_val, Ki_val, Kd_val);
 T_cl = feedback(C_cont * G_min, 1);
 T_cl_stepinfo = feedback(C_cont * G(1), 1);
-stepinfo(T_cl_stepinfo)
-step(T_cl_stepinfo)
+%stepinfo(T_cl_stepinfo)
+%step(T_cl_stepinfo)
 wb = bandwidth(T_cl); % Bandwidth in rad/s
 
 samplingstime = 2*pi / (20 * wb);
 
 % Automate plots for figures (adapted from Section 9.3)
-close all;
+%close all;
 
-open_system('LabA_LinearizedBotVsSimulator');
-saveas(get_param('LabA_LinearizedBotVsSimulator', 'Handle'), 'LabA_LinearizedBotVsSimulator_Simulink_diagram.eps');
+%open_system('LabA_LinearizedBotVsSimulator');
+%saveas(get_param('LabA_LinearizedBotVsSimulator', 'Handle'), 'LabA_LinearizedBotVsSimulator_Simulink_diagram.eps');
 
 
-print('-sLabA_LinearizedBotVsSimulator', '-depsc2', '-r300', 'LabA_LinearizedBotVsSimulator_Simulink_diagram.eps');
+%print('-sLabA_LinearizedBotVsSimulator', '-depsc2', '-r300', 'LabA_LinearizedBotVsSimulator_Simulink_diagram.eps');
 
-sim('LabA_LinearizedBotVsSimulator');
-close_system('LabA_LinearizedBotVsSimulator', 0);
+%sim('LabA_LinearizedBotVsSimulator');
+%close_system('LabA_LinearizedBotVsSimulator', 0);
 
 % Replace figure(1) .. figure(4) with this single combined figure:
-figCombined = figure('Name', 'LabA_LinearizedBot_All');
-tl = tiledlayout(2, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
+%figCombined = figure('Name', 'LabA_LinearizedBot_All');
+%tl = tiledlayout(2, 2, 'TileSpacing', 'compact', 'Padding', 'compact');
 
-nexttile;
-plot(theta_b.time, theta_b.signals.values * 180 / pi);
-title('\theta_b'); xlabel('time'); ylabel('degrees');
-legend('Balancing Robot Simulation', 'Linearized Balancing Robot', 'Location', 'northeast')
-grid on;
+%nexttile;
+%plot(theta_b.time, theta_b.signals.values * 180 / pi);
+%title('\theta_b'); xlabel('time'); ylabel('degrees');
+%legend('Balancing Robot Simulation', 'Linearized Balancing Robot', 'Location', 'northeast')
+%grid on;
 
 
-nexttile;
-plot(v_m.time, v_m.signals.values);
-title('v_m'); xlabel('time'); ylabel('Volt');
-legend('Balancing Robot Simulation', 'Linearized Balancing Robot', 'Location', 'northeast')
-grid on;
+%nexttile;
+%plot(v_m.time, v_m.signals.values);
+%title('v_m'); xlabel('time'); ylabel('Volt');
+%legend('Balancing Robot Simulation', 'Linearized Balancing Robot', 'Location', 'northeast')
+%grid on;
 
-set(figCombined, 'Units', 'centimeters', 'Position', [1 1 20 12]);
-set(figCombined, 'PaperPositionMode', 'auto');
-print(figCombined, '-depsc2', '-r300', 'LabA_LinearizedBotVsSimulator_Descrete_Simulink_all.eps');
+%set(figCombined, 'Units', 'centimeters', 'Position', [1 1 20 12]);
+%set(figCombined, 'PaperPositionMode', 'auto');
+%print(figCombined, '-depsc2', '-r300', 'LabA_LinearizedBotVsSimulator_Descrete_Simulink_all.eps');
 
 
